@@ -1,9 +1,11 @@
-# Pi Web - Development Notes
+# OMP Web - Development Notes
+
+> **Fork status:** OMP Web is at milestones M0–M1. New backend code belongs in `lib/omp/` and must be TypeScript. The inherited pi backend is still present while routes are adapted; do not claim the app is OMP-ready before M3. See `docs/agents/omp-rpc.md` for the verified contract.
 
 ## Quick Start
 
 ```bash
-npm run dev   # port 30141
+npm run dev   # port 30142
 ```
 
 Typecheck: `node_modules/.bin/tsc --noEmit` · Lint: `npm run lint` · Tests: `npm test`
@@ -12,7 +14,7 @@ Typecheck: `node_modules/.bin/tsc --noEmit` · Lint: `npm run lint` · Tests: `n
 
 ### Dev server troubleshooting
 
-- First run `lsof -nP -iTCP:30141 -sTCP:LISTEN` and reuse a healthy Pi Web process. A second `next dev` on another port is no workaround: both contend for `.next/dev/lock`.
+- First run `lsof -nP -iTCP:30142 -sTCP:LISTEN` and reuse a healthy OMP Web process. A second `next dev` on another port is no workaround: both contend for `.next/dev/lock`.
 - A browser-only `Module ... factory is not available` overlay usually means that tab has a stale Turbopack/HMR graph, not a broken server or source. Use the browser's explicit reload, then compare the server log and a direct HTTP/API request.
 - Restart only when the failure reproduces from a fresh page and the server-side checks fail too: stop that exact dev process gracefully, move `.next` into a `mktemp -d` backup, restart with `npm run dev`.
 - Never fall back to `next dev --webpack`: the dev graph can fail on `undici` imports such as `node:console`. Development uses Turbopack.
@@ -50,7 +52,7 @@ Design decisions and traps live in `docs/agents/`, one note per area. Read every
 - [side-sessions.md](docs/agents/side-sessions.md): side chats (ADR 0007): the fork copy, the tool allow-list, the hidden boundary message, the shared tab, usage. Files: `lib/side-session.ts`, `lib/session-fork.ts`, `lib/session-family.ts`, `lib/session-delete.ts`, `lib/session-reader.ts`, side handling in `lib/rpc-manager.ts` and `lib/agent-session-wrapper.ts`, `app/api/sessions/[id]/fork/route.ts`, `app/api/sessions/stats/route.ts`, `components/SessionChatPanel.tsx`, `components/TabBar.tsx`, `components/AgentSessionPanel.tsx`, `components/ChatInput.tsx`, `components/QuoteSelectionPopover.tsx`, `hooks/useAgentSession.ts`, `lib/side-chat-client.ts`, side handling in `components/AppShell.tsx`.
 - [subagents.md](docs/agents/subagents.md): the built-in subagent setting, profiles, run status, completion notifications, the subagent tab, the Agents strip. Files: `lib/subagent*.ts`, `app/api/subagents/**`, `components/AgentsConfig.tsx`, `components/agents-config-helpers.ts`, `components/SessionChatPanel.tsx`, `components/AgentMiniStrip.tsx`, `lib/agent-strip-lock.ts`, `components/LockToggle.tsx`.
 - [web-plugins.md](docs/agents/web-plugins.md): web cards for extension tools and commands (ADR 0008): registration and claims on the session's event bus, the card's root and module, the sandboxed frame, the fallback, a command card's placement and its right-panel tab. Files: `lib/web-plugins.ts`, `lib/web-card-shell.ts`, `app/api/web-plugins/**`, `components/WebCardFrame.tsx`, `components/PluginToolCard.tsx`, `components/PluginUiCard.tsx`, `components/LongLivedUiTab.tsx`, `lib/long-lived-ui-feed.ts`, `components/web-card-context.ts`, `hooks/useWebCards.ts`, `examples/pi-ask-user/**`, `examples/pi-tic-tac-toe/**`, the web card parts of `lib/rpc-manager.ts` and `lib/extension-ui-host.ts`, `hooks/useAgentSession.ts`, `hooks/useExtensionUi.ts`, `components/ChatWindow.tsx` (the floating panel, the tab feed) and `components/AppShell.tsx` (the `extension:` tabs), and `ToolCallBlock` in `components/MessageView.tsx`.
-- [client-platform.md](docs/agents/client-platform.md): global shortcuts, hover and opening motion, the mobile keyboard and viewport, page panning after pinch zoom, the terminal (shell, keys, paste, theme, font size), the completion sound, the launcher. Files: `hooks/useKeyboardShortcuts.ts`, `hooks/useViewportHeight.ts`, `lib/composer-paste.ts`, `hooks/useAudio.ts`, `lib/done-chime.ts`, the Motion block of `app/globals.css`, `applyDomTheme()` in `hooks/useTheme.ts`, `terminalShell()` in `lib/terminal-manager.ts`, `components/TerminalExtraKeys.tsx`, `lib/terminal-extra-keys.ts`, `lib/terminal-touch-paste.ts`, `lib/terminal-theme.ts`, `hooks/useTerminalTheme.ts`, `terminalFontSize()` in `hooks/useChatAppearance.ts`, the keyboard-open CSS, `bin/browser-opener.js`, the browser opening in `bin/pi-web.js`, `bin/process-lifecycle.js`, `lib/server-process.ts`.
+- [client-platform.md](docs/agents/client-platform.md): global shortcuts, hover and opening motion, the mobile keyboard and viewport, page panning after pinch zoom, the terminal (shell, keys, paste, theme, font size), the completion sound, the launcher. Files: `hooks/useKeyboardShortcuts.ts`, `hooks/useViewportHeight.ts`, `lib/composer-paste.ts`, `hooks/useAudio.ts`, `lib/done-chime.ts`, the Motion block of `app/globals.css`, `applyDomTheme()` in `hooks/useTheme.ts`, `terminalShell()` in `lib/terminal-manager.ts`, `components/TerminalExtraKeys.tsx`, `lib/terminal-extra-keys.ts`, `lib/terminal-touch-paste.ts`, `lib/terminal-theme.ts`, `hooks/useTerminalTheme.ts`, `terminalFontSize()` in `hooks/useChatAppearance.ts`, the keyboard-open CSS, `bin/browser-opener.js`, the browser opening in `bin/omp-web.js`, `bin/process-lifecycle.js`, `lib/server-process.ts`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

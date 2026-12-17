@@ -608,7 +608,7 @@ export const koLocale: LocalePlugin = {
     "sidebar.worktreePath": "워크트리: {path}",
     "sidebar.removeWorktreeTitle": "워크트리 체크아웃({path})만 제거하며 브랜치는 유지됩니다",
     "sidebar.removeWorktreeHeading": "{name} 워크트리 제거",
-    "sidebar.brandLabel": "Pi Web, 버전: 웹 {app}, pi {pi}",
+    "sidebar.brandLabel": "OMP Web, 버전: 웹 {app}, pi {pi}",
     "sidebar.tabsLabel": "사이드바 탭",
     "sidebar.tabSessions": "세션",
     "sidebar.tabFiles": "파일",

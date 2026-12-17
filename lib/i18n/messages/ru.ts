@@ -608,7 +608,7 @@ export const ruLocale: LocalePlugin = {
     "sidebar.worktreePath": "Рабочее дерево: {path}",
     "sidebar.removeWorktreeTitle": "Удалить рабочее дерево {path}; ветка сохраняется",
     "sidebar.removeWorktreeHeading": "Удалить {name}",
-    "sidebar.brandLabel": "Pi Web, версии: web {app}, pi {pi}",
+    "sidebar.brandLabel": "OMP Web, версии: web {app}, pi {pi}",
     "sidebar.tabsLabel": "Вид боковой панели",
     "sidebar.tabSessions": "Сеансы",
     "sidebar.tabFiles": "Файлы",

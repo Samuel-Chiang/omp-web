@@ -18,9 +18,9 @@ const notoSansMono = Noto_Sans_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pi Web",
-  description: "Pi Web interface for the pi coding agent",
-  applicationName: "Pi Web",
+  title: "OMP Web",
+  description: "OMP Web interface for the Oh My Pi coding agent",
+  applicationName: "OMP Web",
   icons: {
     icon: [
       {
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Pi Web",
+    title: "OMP Web",
   },
   formatDetection: {
     telephone: false,

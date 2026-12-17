@@ -3,7 +3,7 @@
  * instrumentation-node.ts (#1856).
  */
 
-/** Set by bin/pi-web.js on the server it starts, together with an IPC channel. */
+/** Set by bin/omp-web.js on the server it starts, together with an IPC channel. */
 export const LAUNCHER_IPC_ENV = "PI_WEB_LAUNCHER_IPC";
 
 /** The launcher's own force-kill delay after it forwards SIGTERM (bin/process-lifecycle.js). */
@@ -20,7 +20,7 @@ interface ServerProcess {
 }
 
 /**
- * The server bin/pi-web.js starts must not outlive it. The launcher forwards
+ * The server bin/omp-web.js starts must not outlive it. The launcher forwards
  * SIGINT/SIGTERM and force-kills after 5 s, but a launcher that is killed or
  * crashes does neither, and the server ran on for days with nobody to stop it.
  * The OS closes the launcher's IPC channel however it ends, SIGKILL included,

@@ -3,12 +3,12 @@ import type { MetadataRoute } from "next";
 export const dynamic = "force-dynamic";
 
 export function GET() {
-  const appName = process.env.PI_WEB_APP_NAME?.trim() || "Pi Web";
+  const appName = process.env.PI_WEB_APP_NAME?.trim() || "OMP Web";
   const manifest: MetadataRoute.Manifest = {
     id: "/",
     name: appName,
     short_name: appName,
-    description: "Local web interface for the pi coding agent",
+    description: "Local web interface for the Oh My Pi coding agent",
     start_url: "/",
     scope: "/",
     display: "standalone",
